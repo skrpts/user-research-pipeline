@@ -95,8 +95,13 @@ execution:
     context:
       analysis_focus: "General analysis"
   - skill: "pii-masking"
-    step_type: "local.transform"
+    prompt: "pii-masking"
+    step_type: "content"
     output: { name: "masked_data", type: "text" }
+    bindings:
+      source:
+        from_step: "Data Analysis"
+        field: output
   - skill: "language-polish"
     prompt: "polish-language"
     step_type: "content"
@@ -116,8 +121,13 @@ execution:
       context:
         evidence_rigour: "Standard"
     - skill: "dedup-and-merge"
-      step_type: "local.transform"
+      prompt: "dedup-and-merge"
+      step_type: "content"
       output: { name: "merged_findings", type: "text" }
+      bindings:
+        source_items:
+          from_step: "Insight Extraction"
+          field: output
 ---
 
 ## User Research Pipeline

@@ -28,7 +28,6 @@ context_params:
     label: "Research Plan"
     description: "The research plan the interview guide derives from — objectives, participant criteria, and methodology."
     required: false
-    default_from_previous: true
 connections:
   - target: survey-design
     type: derived_from
